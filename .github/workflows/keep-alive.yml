@@ -1,0 +1,31 @@
+name: Keep Render awake
+
+# Render's free tier sleeps after ~15 minutes without traffic. Pinging the
+# health endpoint regularly keeps the backend warm so visitors don't wait.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping backend health endpoint
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+        run: |
+          url="${BACKEND_URL:-https://sste.onrender.com}"
+          for i in 1 2 3; do
+            if curl --fail --silent --show-error --max-time 60 "$url/api/health" | grep -q '"success":true'; then
+              echo "Backend is awake."
+              exit 0
+            fi
+            echo "Attempt $i failed, retrying in 15s..."
+            sleep 15
+          done
+          echo "::error::Backend did not respond to /api/health"
+          exit 1
