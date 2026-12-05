@@ -46,7 +46,7 @@ const createQuote = async (req, res) => {
       // 1. Send Admin Notification Email
       try {
         await sendEmail({
-          to: process.env.NOTIFICATION_EMAIL || 'sales@sasthatextile.com',
+          to: process.env.NOTIFICATION_EMAIL || 'srisasthatexengg@gmail.com',
           subject: `🚨 New Quote Request from ${name} - Sri Sastha Textile Engineering`,
           html: `
             <div style="font-family: Arial, sans-serif; padding: 20px; color: #333; line-height: 1.6;">
@@ -102,7 +102,7 @@ const createQuote = async (req, res) => {
                   <p style="margin: 4px 0;"><strong>Message:</strong> ${message || 'N/A'}</p>
                 </div>
                 <br/>
-                <p>Best regards,<br/><strong>Sri Sastha Textile Engineering Team</strong><br/><a href="mailto:sales@sasthatextile.com">sales@sasthatextile.com</a></p>
+                <p>Best regards,<br/><strong>Sri Sastha Textile Engineering Team</strong><br/><a href="mailto:srisasthatexengg@gmail.com">srisasthatexengg@gmail.com</a></p>
               </div>
             `,
           });
