@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import logoLight from '../assets/images/logo-light.svg';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 
@@ -7,6 +7,21 @@ const WHATSAPP = 'https://wa.me/918754022322';
 const Footer = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const wordmarkRef = useRef(null);
+  const [wordmarkVisible, setWordmarkVisible] = useState(false);
+
+  // Fades in each time the wordmark scrolls into view, resets once it has left.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.6) setWordmarkVisible(true);
+        else if (!entry.isIntersecting) setWordmarkVisible(false);
+      },
+      { threshold: [0, 0.6] }
+    );
+    observer.observe(wordmarkRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const goToSection = (sectionId) => {
     if (location.pathname !== '/') {
@@ -84,7 +99,13 @@ const Footer = () => {
       </div>
 
       <div className="container">
-        <div className="footer-wordmark" aria-hidden="true">SSTE</div>
+        <div
+          ref={wordmarkRef}
+          className={`footer-wordmark ${wordmarkVisible ? 'is-visible' : ''}`}
+          aria-hidden="true"
+        >
+          SSTE
+        </div>
       </div>
 
       <div className="container footer-bottom">
