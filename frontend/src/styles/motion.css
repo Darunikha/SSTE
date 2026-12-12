@@ -118,8 +118,9 @@
 @keyframes modalIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
 
 /* footer */
-.footer-wordmark { opacity: 0; transition: -webkit-text-stroke-color 0.5s, color 0.5s; }
-.footer-wordmark.is-visible { opacity: 1; transition: opacity 2.5s ease-in, -webkit-text-stroke-color 0.5s, color 0.5s; }
+.footer-wordmark { transition: -webkit-text-stroke-color 0.5s, color 0.5s; }
+.footer-wordmark span { display: inline-block; opacity: 0; transform: translateY(60%); }
+.footer-wordmark.is-visible span { opacity: 1; transform: none; transition: opacity 2.5s ease-out 0.3s, transform 2s var(--ease) 0.3s; }
 .footer-wordmark:hover { color: rgba(246,241,232,0.08); -webkit-text-stroke-color: var(--lilac); }
 .footer-social a:hover { transform: translateY(-4px); }
 .footer-col button:hover, .footer-col a:hover { transform: translateX(4px); }

@@ -14,10 +14,10 @@ const Footer = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.6) setWordmarkVisible(true);
+        if (entry.intersectionRatio >= 0.95) setWordmarkVisible(true);
         else if (!entry.isIntersecting) setWordmarkVisible(false);
       },
-      { threshold: [0, 0.6] }
+      { threshold: [0, 0.95] }
     );
     observer.observe(wordmarkRef.current);
     return () => observer.disconnect();
@@ -104,7 +104,7 @@ const Footer = () => {
           className={`footer-wordmark ${wordmarkVisible ? 'is-visible' : ''}`}
           aria-hidden="true"
         >
-          SSTE
+          <span>SSTE</span>
         </div>
       </div>
 
