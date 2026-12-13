@@ -417,7 +417,7 @@ h1, h2, h3, h4 {
 .footer-wordmark {
   font-size: clamp(3rem, 1rem + 11vw, 11rem); font-weight: 700; letter-spacing: -0.06em; line-height: 0.9;
   color: transparent; -webkit-text-stroke: 1px rgba(246,241,232,0.22); white-space: nowrap; overflow: hidden;
-  padding-bottom: 1.5rem; user-select: none;
+  padding-bottom: 0.08em; margin-bottom: 1.5rem; user-select: none;
 }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.6rem; border-top: 1px solid var(--line-inv); font-size: 0.88rem; color: var(--inv-mute); }
 .footer-bottom a { text-decoration: none; margin-left: 1.4rem; }

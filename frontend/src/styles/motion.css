@@ -119,8 +119,12 @@
 
 /* footer */
 .footer-wordmark { transition: -webkit-text-stroke-color 0.5s, color 0.5s; }
-.footer-wordmark span { display: inline-block; opacity: 0; transform: translateY(60%); }
-.footer-wordmark.is-visible span { opacity: 1; transform: none; transition: opacity 2.5s ease-out 0.3s, transform 2s var(--ease) 0.3s; }
+.footer-wordmark span { display: inline-block; opacity: 0; transform: translateY(105%); }
+.footer-wordmark.is-visible span {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.9s ease-out, transform 1.1s cubic-bezier(0.25, 1, 0.5, 1);
+}
 .footer-wordmark:hover { color: rgba(246,241,232,0.08); -webkit-text-stroke-color: var(--lilac); }
 .footer-social a:hover { transform: translateY(-4px); }
 .footer-col button:hover, .footer-col a:hover { transform: translateX(4px); }
@@ -130,5 +134,5 @@
 @keyframes glow { from { opacity: 0.6; transform: scale(1); } to { opacity: 1; transform: scale(1.12); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .word, .hero-fade, .stagger > * { opacity: 1 !important; transform: none !important; }
+  .word, .hero-fade, .stagger > *, .footer-wordmark span { opacity: 1 !important; transform: none !important; }
 }

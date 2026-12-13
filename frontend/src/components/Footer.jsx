@@ -14,10 +14,10 @@ const Footer = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.95) setWordmarkVisible(true);
+        if (entry.intersectionRatio >= 0.5) setWordmarkVisible(true);
         else if (!entry.isIntersecting) setWordmarkVisible(false);
       },
-      { threshold: [0, 0.95] }
+      { threshold: [0, 0.5] }
     );
     observer.observe(wordmarkRef.current);
     return () => observer.disconnect();
